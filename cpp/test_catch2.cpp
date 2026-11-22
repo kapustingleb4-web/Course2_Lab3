@@ -323,3 +323,35 @@ TEST_CASE("Сериализация: бинарный и текстовый фо
                    "t_h.bin", "t_h.json", "t_tree.bin", "t_tree.json", "t_bad.bin", "t_bad.json", "t_short.bin"})
         remove(f);
 }
+
+TEST_CASE("MyQueue: копирование, очистка, сериализация", "[queue]") {
+    MyQueue q;
+    REQUIRE(q.isEmpty());
+    for (auto s : {"a", "b", "c"}) q.push(s);
+    MyQueue c(q);
+    REQUIRE(c.getData() == q.getData());
+    MyQueue d;
+    d.push("x");
+    d = q;
+    d = d;
+    REQUIRE(d.toString() == "front> [a, b, c] <back");
+    REQUIRE(q.pop() == "a");
+    REQUIRE(c.getSize() == 3);
+    q.saveBinary("t_q.bin");
+    q.saveText("t_q.json");
+    MyQueue q1, q2;
+    q1.loadBinary("t_q.bin");
+    q2.loadText("t_q.json");
+    REQUIRE(q1.getData() == q.getData());
+    REQUIRE(q2.getData() == q.getData());
+    REQUIRE(q.pop() == "b");
+    REQUIRE(q.pop() == "c");
+    REQUIRE(q.isEmpty());
+    q.push("z");
+    REQUIRE(q.front() == "z");
+    q.clear();
+    REQUIRE(q.getSize() == 0);
+    REQUIRE_THROWS(q.pop());
+    remove("t_q.bin");
+    remove("t_q.json");
+}

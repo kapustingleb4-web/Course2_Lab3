@@ -5,6 +5,7 @@
 #include "ForwardList.hpp"
 #include "MyArray.hpp"
 #include "MyHashTable.hpp"
+#include "MyQueue.hpp"
 #include "MyStack.hpp"
 #include <chrono>
 #include <functional>
@@ -45,6 +46,7 @@ int main() {
         return measure(100, [&](int i) { volatile int r = l.find(to_string(n - 1 - i)); (void)r; });
     });
     row("MyStack push+pop        O(1)", [](int n) { MyStack s; return measure(n, [&](int i) { s.push(to_string(i)); s.pop(); }); });
+    row("MyQueue push+pop        O(1)", [](int n) { MyQueue q; for (int i = 0; i < n; ++i) q.push(to_string(i)); return measure(n, [&](int i) { q.push(to_string(i)); q.pop(); }); });
     row("MyHashTable::put        O(1)", [](int n) { MyHashTable h; return measure(n, [&](int i) { h.put(to_string(i), "v"); }); });
     row("MyHashTable::get        O(1)", [](int n) {
         MyHashTable h; for (int i = 0; i < n; ++i) h.put(to_string(i), "v");

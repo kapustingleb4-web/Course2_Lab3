@@ -36,9 +36,13 @@ classDiagram
         +peek() string
     }
     class MyQueue {
+        -Node* head
+        -Node* tail
+        -int size
         +push(val)
         +pop() string
         +front() string
+        +getData() vector~string~
     }
     class ForwardList {
         -Node* head
@@ -100,7 +104,7 @@ classDiagram
     }
     Container <|-- MyArray
     MyArray <|-- MyStack
-    MyArray <|-- MyQueue
+    Container <|-- MyQueue
     Container <|-- ForwardList
     Container <|-- DoublyList
     Container <|-- MyHashTable
@@ -110,6 +114,7 @@ classDiagram
     DoublyList ..> Serializer
     MyHashTable ..> Serializer
     AVLTree ..> Serializer
+    MyQueue ..> Serializer
 ```
 
 ## Go
