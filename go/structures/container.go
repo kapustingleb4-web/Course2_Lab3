@@ -1,5 +1,3 @@
-// Package structures - классы (структуры с методами) ЛР3: массив, списки, стек, очередь,
-// хеш-таблица, АВЛ-дерево. Поля с маленькой буквы не видны снаружи пакета (инкапсуляция).
 package structures
 
 import (
@@ -10,7 +8,6 @@ import (
 	"os"
 )
 
-// Container - общий интерфейс всех структур (в Go интерфейс реализуется неявно).
 type Container interface {
 	Size() int
 	IsEmpty() bool
@@ -29,7 +26,6 @@ var (
 	ErrNotFound   = errors.New("not found")
 )
 
-// file - общий формат файла: имя типа + элементы
 type file[T any] struct {
 	Type  string `json:"type"`
 	Items []T    `json:"items"`

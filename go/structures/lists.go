@@ -2,14 +2,11 @@ package structures
 
 import "strings"
 
-// ---------------- Односвязный список ----------------
-
 type fNode struct {
 	data string
 	next *fNode
 }
 
-// ForwardList - односвязный список (head + tail).
 type ForwardList struct {
 	head, tail *fNode
 	size       int
@@ -96,7 +93,7 @@ func (l *ForwardList) PopBack() error {
 		return l.PopFront()
 	}
 	prev := l.head
-	for prev.next != l.tail { // предпоследний - O(n)
+	for prev.next != l.tail {
 		prev = prev.next
 	}
 	prev.next = nil
@@ -211,14 +208,11 @@ func (l *ForwardList) LoadText(f string) error {
 	return err
 }
 
-// ---------------- Двусвязный список ----------------
-
 type dNode struct {
 	data       string
 	prev, next *dNode
 }
 
-// DoublyList - двусвязный список.
 type DoublyList struct {
 	head, tail *dNode
 	size       int
@@ -233,7 +227,7 @@ func (l *DoublyList) findNode(val string) *dNode {
 	return nil
 }
 
-func (l *DoublyList) unlink(n *dNode) { // O(1)
+func (l *DoublyList) unlink(n *dNode) {
 	if n.prev != nil {
 		n.prev.next = n.next
 	} else {
@@ -359,7 +353,6 @@ func (l *DoublyList) GetData() []string {
 	return res
 }
 
-// ReverseString - чтение назад по ссылкам prev
 func (l *DoublyList) ReverseString() string {
 	var res []string
 	for cur := l.tail; cur != nil; cur = cur.prev {

@@ -5,7 +5,6 @@ import (
 	"strings"
 )
 
-// Traversal - вид обхода дерева.
 type Traversal int
 
 const (
@@ -21,7 +20,6 @@ type avlNode struct {
 	height      int
 }
 
-// AVLTree - сбалансированное двоичное дерево поиска (вариант 2 ЛР1).
 type AVLTree struct {
 	root *avlNode
 	size int
@@ -57,15 +55,15 @@ func rebalance(n *avlNode) *avlNode {
 	upd(n)
 	switch b := bf(n); {
 	case b > 1:
-		if bf(n.left) < 0 { // LR
+		if bf(n.left) < 0 {
 			n.left = rotL(n.left)
 		}
-		return rotR(n) // LL
+		return rotR(n)
 	case b < -1:
-		if bf(n.right) > 0 { // RL
+		if bf(n.right) > 0 {
 			n.right = rotR(n.right)
 		}
-		return rotL(n) // RR
+		return rotL(n)
 	}
 	return n
 }
@@ -86,7 +84,6 @@ func insertNode(n *avlNode, key int, ok *bool) *avlNode {
 	return rebalance(n)
 }
 
-// insertPlain - без балансировки, для загрузки прямого обхода (форма сохраняется)
 func insertPlain(n *avlNode, key int) *avlNode {
 	if n == nil {
 		return &avlNode{key: key, height: 1}
@@ -122,7 +119,7 @@ func removeNode(n *avlNode, key int, ok *bool) *avlNode {
 		if n.right == nil {
 			return n.left
 		}
-		rest, m := removeMin(n.right) // два ребёнка: минимум правого поддерева
+		rest, m := removeMin(n.right)
 		m.left, m.right = n.left, rest
 		return rebalance(m)
 	}

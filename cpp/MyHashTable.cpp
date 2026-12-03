@@ -124,7 +124,6 @@ string MyHashTable::toString() const {
 
 string MyHashTable::typeName() const { return "MyHashTable"; }
 
-// В файл пишем пары подряд: ключ1, значение1, ключ2, значение2, ...
 static vector<string> pairs(const MyHashTable& t) {
     vector<string> res;
     for (auto& k : t.keys()) {

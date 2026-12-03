@@ -2,7 +2,6 @@ package structures
 
 import "strings"
 
-// MyArray - динамический массив строк (ёмкость удваивается).
 type MyArray struct {
 	data     []string
 	size     int

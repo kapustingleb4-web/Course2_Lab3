@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// Односвязный список строк (head + tail).
 class ForwardList : public Container {
 private:
     struct Node {
@@ -26,19 +25,19 @@ public:
     ForwardList& operator=(const ForwardList& other);
     ~ForwardList() override;
 
-    void push_front(const string& val);                                // O(1)
-    void push_back(const string& val);                                 // O(1)
-    bool insert_before(const string& target, const string& val);  // O(n)
-    bool insert_after(const string& target, const string& val);   // O(n)
-    void pop_front();                                                       // O(1)
-    void pop_back();                                                        // O(n)
-    bool remove_by_value(const string& val);                           // O(n)
-    bool remove_before(const string& target);                          // O(n)
-    bool remove_after(const string& target);                           // O(n)
-    int find(const string& val) const;                                 // O(n), -1 если нет
-    string get(int index) const;                                       // O(n)
+    void push_front(const string& val);
+    void push_back(const string& val);
+    bool insert_before(const string& target, const string& val);
+    bool insert_after(const string& target, const string& val);
+    void pop_front();
+    void pop_back();
+    bool remove_by_value(const string& val);
+    bool remove_before(const string& target);
+    bool remove_after(const string& target);
+    int find(const string& val) const;
+    string get(int index) const;
     vector<string> getData() const;
-    string toReverseString() const;                                    // чтение с конца (рекурсия)
+    string toReverseString() const;
 
     int getSize() const override;
     void clear() override;

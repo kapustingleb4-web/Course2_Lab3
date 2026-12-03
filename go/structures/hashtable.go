@@ -7,7 +7,6 @@ type hNode struct {
 	next       *hNode
 }
 
-// MyHashTable - хеш-таблица (метод цепочек), удвоение при заполнении > 0.75.
 type MyHashTable struct {
 	buckets []*hNode
 	size    int
@@ -16,7 +15,7 @@ type MyHashTable struct {
 func NewHashTable() *MyHashTable { return &MyHashTable{buckets: make([]*hNode, 16)} }
 
 func (h *MyHashTable) index(key string) int {
-	var v uint64 = 5381 // djb2
+	var v uint64 = 5381
 	for i := 0; i < len(key); i++ {
 		v = v*33 + uint64(key[i])
 	}
@@ -85,7 +84,6 @@ func (h *MyHashTable) Remove(key string) bool {
 
 func (h *MyHashTable) Capacity() int { return len(h.buckets) }
 
-// pairs - ключи и значения подряд: k1, v1, k2, v2, ...
 func (h *MyHashTable) pairs() []string {
 	var res []string
 	for _, cur := range h.buckets {

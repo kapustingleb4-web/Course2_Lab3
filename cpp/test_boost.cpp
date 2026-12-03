@@ -1,5 +1,3 @@
-// Модульные тесты на Boost.Test (header-only вариант).
-// Нужна библиотека: sudo apt install libboost-test-dev   (сборка: make -f Makefile.txt test_boost)
 #define BOOST_TEST_MODULE Lab3Tests
 #include <boost/test/included/unit_test.hpp>
 

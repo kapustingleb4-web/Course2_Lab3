@@ -1,4 +1,3 @@
-// Модульные тесты на Catch2 (основной набор). catch.hpp - однофайловая версия Catch2 v2.
 #define CATCH_CONFIG_MAIN
 #include "catch.hpp"
 
@@ -43,7 +42,7 @@ TEST_CASE("MyArray: копирование и toString", "[array]") {
     MyArray b(a);
     MyArray c;
     c = a;
-    c = c;  // присваивание самому себе
+    c = c;
     b.push_back("c");
     REQUIRE(a.toString() == "[a, b]");
     REQUIRE(b.toString() == "[a, b, c]");
@@ -70,13 +69,13 @@ TEST_CASE("ForwardList: 4 способа вставки и удаления", "[
     l.pop_front();
     l.pop_back();
     REQUIRE(l.toString() == "[a -> b -> c]");
-    REQUIRE(l.remove_before("c"));   // удаляет b
-    REQUIRE(l.remove_after("a"));    // удаляет c
+    REQUIRE(l.remove_before("c"));
+    REQUIRE(l.remove_after("a"));
     REQUIRE_FALSE(l.remove_after("a"));
     REQUIRE_FALSE(l.remove_before("a"));
     l.push_back("x");
     l.push_back("y");
-    REQUIRE(l.remove_before("y"));   // удаляет x (не голову)
+    REQUIRE(l.remove_before("y"));
     REQUIRE(l.remove_by_value("y"));
     REQUIRE(l.remove_by_value("a"));
     REQUIRE_FALSE(l.remove_by_value("a"));
@@ -95,7 +94,7 @@ TEST_CASE("ForwardList: копирование и удаление хвоста 
     ForwardList b(a), c;
     c = a;
     c = c;
-    REQUIRE(b.remove_by_value("3"));  // удаление хвоста по значению
+    REQUIRE(b.remove_by_value("3"));
     b.push_back("4");
     REQUIRE(b.toString() == "[1 -> 2 -> 4]");
     REQUIRE(c.toString() == "[1 -> 2 -> 3]");
@@ -206,18 +205,16 @@ TEST_CASE("AVLTree: повороты, обходы, удаление", "[tree]")
     REQUIRE(t.traverse(Traversal::PostOrder) == vector<int>{1, 2, 4, 6, 5, 8, 9, 7, 3});
     REQUIRE(t.find(6));
     REQUIRE_FALSE(t.find(100));
-    REQUIRE(t.remove(3));   // два ребёнка
-    REQUIRE(t.remove(1));   // лист
-    REQUIRE(t.remove(2));   // после этого нужен поворот
+    REQUIRE(t.remove(3));
+    REQUIRE(t.remove(1));
+    REQUIRE(t.remove(2));
     REQUIRE_FALSE(t.remove(42));
     REQUIRE(t.isBalanced());
     REQUIRE(t.toString() == "[4, 5, 6, 7, 8, 9]");
-    // правые повороты: вставка по убыванию
     AVLTree r;
     for (int v = 10; v > 0; --v) r.insert(v);
     REQUIRE(r.isBalanced());
     REQUIRE(r.getHeight() <= 4);
-    // LR и RL случаи
     AVLTree lr;
     for (int v : {30, 10, 20}) lr.insert(v);
     REQUIRE(lr.traverse(Traversal::PreOrder) == vector<int>{20, 10, 30});
@@ -302,11 +299,10 @@ TEST_CASE("Сериализация: бинарный и текстовый фо
     AVLTree t1, t2;
     t1.loadBinary("t_tree.bin");
     t2.loadText("t_tree.json");
-    REQUIRE(t1.traverse(Traversal::BFS) == t.traverse(Traversal::BFS));  // форма та же
+    REQUIRE(t1.traverse(Traversal::BFS) == t.traverse(Traversal::BFS));
     REQUIRE(t2.traverse(Traversal::PreOrder) == t.traverse(Traversal::PreOrder));
     REQUIRE(t1.getSize() == 9);
 
-    // ошибки: чужой тип, нет файла, испорченный файл
     REQUIRE_THROWS(t1.loadBinary("t_arr.bin"));
     REQUIRE_THROWS(t1.loadText("t_arr.json"));
     REQUIRE_THROWS(a1.loadBinary("no_such_file.bin"));

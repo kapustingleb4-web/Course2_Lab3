@@ -5,9 +5,6 @@
 
 using namespace std;
 
-// Сохранение списка значений в файл.
-// Бинарный формат: "LAB3" + имя типа + количество + элементы (строка = длина + байты).
-// Текстовый формат: JSON {"type": ..., "items": [...]} (json.hpp из ЛР1).
 namespace Serializer {
 void saveStringsBinary(const string& filename, const string& type, const vector<string>& items);
 vector<string> loadStringsBinary(const string& filename, const string& type);

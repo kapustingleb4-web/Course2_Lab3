@@ -1,5 +1,3 @@
-// Бенчмарки: среднее время операции для разных n (chrono).
-// Показывают, как растёт время: O(1), O(n), O(log n).
 #include "AVLTree.hpp"
 #include "DoublyList.hpp"
 #include "ForwardList.hpp"
@@ -17,7 +15,6 @@ using namespace std;
 
 using Clock = chrono::steady_clock;
 
-// Запускает op n раз и возвращает время одной операции в наносекундах
 double measure(int n, const function<void(int)>& op) {
     auto a = Clock::now();
     for (int i = 0; i < n; ++i) op(i);

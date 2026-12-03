@@ -84,17 +84,17 @@ func TestForwardList(t *testing.T) {
 	assert.Equal(t, -1, l.Find("zzz"))
 	require.NoError(t, l.PopFront())
 	require.NoError(t, l.PopBack())
-	assert.True(t, l.RemoveBefore("c")) // b
-	assert.True(t, l.RemoveAfter("a"))  // c (хвост)
+	assert.True(t, l.RemoveBefore("c"))
+	assert.True(t, l.RemoveAfter("a"))
 	assert.False(t, l.RemoveAfter("a"))
 	assert.False(t, l.RemoveBefore("a"))
 	l.PushBack("x")
 	l.PushBack("y")
 	l.PushBack("z")
-	assert.True(t, l.RemoveBefore("z")) // y, не голова
+	assert.True(t, l.RemoveBefore("z"))
 	assert.False(t, l.RemoveBefore("nope"))
-	assert.True(t, l.RemoveByValue("z")) // хвост
-	assert.True(t, l.RemoveByValue("a")) // голова
+	assert.True(t, l.RemoveByValue("z"))
+	assert.True(t, l.RemoveByValue("a"))
 	assert.False(t, l.RemoveByValue("q"))
 	assert.Equal(t, "[x]", l.String())
 	require.NoError(t, l.PopBack())
@@ -245,10 +245,9 @@ func TestSerialization(t *testing.T) {
 	}
 	tr2 := &AVLTree{}
 	require.NoError(t, tr2.LoadBinary(p("AVLTree.gob")))
-	assert.Equal(t, tr.Traverse(BFS), tr2.Traverse(BFS)) // форма дерева сохранилась
+	assert.Equal(t, tr.Traverse(BFS), tr2.Traverse(BFS))
 	assert.Equal(t, 9, tr2.Size())
 
-	// ошибки: чужой тип, нет файла, испорченный файл, нельзя создать файл
 	for _, c := range cases {
 		other := p("MyArray.gob")
 		otherTxt := p("MyArray.json")

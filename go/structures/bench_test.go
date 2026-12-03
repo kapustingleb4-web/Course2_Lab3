@@ -17,7 +17,7 @@ func BenchmarkArrayPushBack(b *testing.B) {
 	}
 }
 
-func BenchmarkArrayInsertFront(b *testing.B) { // O(n) на вставку
+func BenchmarkArrayInsertFront(b *testing.B) {
 	for _, n := range sizes {
 		b.Run(fmt.Sprint(n), func(b *testing.B) {
 			a := &MyArray{}
@@ -32,7 +32,7 @@ func BenchmarkArrayInsertFront(b *testing.B) { // O(n) на вставку
 	}
 }
 
-func BenchmarkDoublyListFind(b *testing.B) { // O(n)
+func BenchmarkDoublyListFind(b *testing.B) {
 	for _, n := range sizes {
 		b.Run(fmt.Sprint(n), func(b *testing.B) {
 			l := &DoublyList{}
@@ -47,7 +47,7 @@ func BenchmarkDoublyListFind(b *testing.B) { // O(n)
 	}
 }
 
-func BenchmarkStackPushPop(b *testing.B) { // O(1)
+func BenchmarkStackPushPop(b *testing.B) {
 	s := &MyStack{}
 	for i := 0; i < b.N; i++ {
 		s.Push("x")
@@ -55,7 +55,7 @@ func BenchmarkStackPushPop(b *testing.B) { // O(1)
 	}
 }
 
-func BenchmarkHashTableGet(b *testing.B) { // O(1) в среднем
+func BenchmarkHashTableGet(b *testing.B) {
 	for _, n := range sizes {
 		b.Run(fmt.Sprint(n), func(b *testing.B) {
 			h := NewHashTable()
@@ -69,7 +69,7 @@ func BenchmarkHashTableGet(b *testing.B) { // O(1) в среднем
 	}
 }
 
-func BenchmarkAVLFind(b *testing.B) { // O(log n)
+func BenchmarkAVLFind(b *testing.B) {
 	for _, n := range sizes {
 		b.Run(fmt.Sprint(n), func(b *testing.B) {
 			t := &AVLTree{}

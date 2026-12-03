@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// Хеш-таблица (метод цепочек), ключ и значение - строки.
 class MyHashTable : public Container {
 private:
     struct Node {
@@ -19,8 +18,8 @@ private:
     int capacity;
     int size;
 
-    int hash(const string& key) const;  // djb2 + остаток от деления
-    void rehash();                           // удвоение при заполнении > 0.75
+    int hash(const string& key) const;
+    void rehash();
 
 public:
     MyHashTable(int cap = 16);
@@ -28,8 +27,8 @@ public:
     MyHashTable& operator=(const MyHashTable& other);
     ~MyHashTable() override;
 
-    void put(const string& key, const string& value);  // O(1) в среднем
-    string get(const string& key) const;               // исключение, если нет
+    void put(const string& key, const string& value);
+    string get(const string& key) const;
     bool contains(const string& key) const;
     bool remove(const string& key);
     int getCapacity() const;

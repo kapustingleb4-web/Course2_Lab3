@@ -71,7 +71,7 @@ void ForwardList::pop_back() {
     if (!head) throw runtime_error("List is empty");
     if (head == tail) { pop_front(); return; }
     Node* prev = head;
-    while (prev->next != tail) prev = prev->next;  // ищем предпоследний - O(n)
+    while (prev->next != tail) prev = prev->next;
     delete tail;
     prev->next = nullptr;
     tail = prev;
@@ -95,7 +95,7 @@ bool ForwardList::remove_by_value(const string& val) {
 bool ForwardList::remove_before(const string& target) {
     if (!head || head->data == target) return false;
     if (head->next && head->next->data == target) { pop_front(); return true; }
-    Node* pp = head;  // узел перед удаляемым
+    Node* pp = head;
     while (pp->next && pp->next->next && pp->next->next->data != target) pp = pp->next;
     if (!pp->next || !pp->next->next) return false;
     Node* del = pp->next;

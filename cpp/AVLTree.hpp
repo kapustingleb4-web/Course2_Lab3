@@ -8,7 +8,6 @@ using namespace std;
 
 enum class Traversal { InOrder, PreOrder, PostOrder, BFS };
 
-// АВЛ-дерево (вариант 2 из ЛР1): |баланс| <= 1 у каждого узла.
 class AVLTree : public Container {
 private:
     struct Node {
@@ -28,7 +27,7 @@ private:
     static Node* leftRotate(Node* x);
     static Node* balance(Node* n);
     Node* insert(Node* n, int key, bool& inserted);
-    static Node* insertPlain(Node* n, int key);  // без балансировки - для загрузки из файла
+    static Node* insertPlain(Node* n, int key);
     Node* remove(Node* n, int key, bool& removed);
     static Node* removeMin(Node* n, Node*& minNode);
     static Node* copy(Node* n);
@@ -42,9 +41,9 @@ public:
     AVLTree& operator=(const AVLTree& other);
     ~AVLTree() override;
 
-    bool insert(int key);      // O(log n), false если уже есть
-    bool remove(int key);      // O(log n), false если нет
-    bool find(int key) const;  // O(log n)
+    bool insert(int key);
+    bool remove(int key);
+    bool find(int key) const;
     int getHeight() const;
     bool isBalanced() const;
     vector<int> traverse(Traversal order) const;
@@ -53,7 +52,6 @@ public:
     void clear() override;
     string toString() const override;
     string typeName() const override;
-    // сохраняем прямой обход (preorder): при загрузке форма дерева восстанавливается
     void saveBinary(const string& filename) const override;
     void loadBinary(const string& filename) override;
     void saveText(const string& filename) const override;

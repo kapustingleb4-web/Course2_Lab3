@@ -1,5 +1,3 @@
-// Модульные тесты на Google Test.
-// Нужна библиотека: sudo apt install libgtest-dev   (сборка: make -f Makefile.txt test_gtest)
 #include <gtest/gtest.h>
 
 #include "AVLTree.hpp"

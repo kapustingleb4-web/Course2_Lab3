@@ -2,7 +2,6 @@ package structures
 
 import "strings"
 
-// MyStack - стек (LIFO), встраивает MyArray (аналог наследования в C++).
 type MyStack struct {
 	MyArray
 }
@@ -53,7 +52,6 @@ func (s *MyStack) LoadText(f string) error {
 	return err
 }
 
-// MyQueue - очередь (FIFO), встраивает MyArray: добавление в конец, извлечение из начала.
 type MyQueue struct {
 	MyArray
 }

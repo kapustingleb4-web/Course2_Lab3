@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// Двусвязный список строк: у каждого узла есть prev и next.
 class DoublyList : public Container {
 private:
     struct Node {
@@ -20,7 +19,7 @@ private:
     int size;
 
     Node* findNode(const string& val) const;
-    void unlink(Node* n);  // вырезать узел - O(1)
+    void unlink(Node* n);
 
 public:
     DoublyList();
@@ -28,19 +27,19 @@ public:
     DoublyList& operator=(const DoublyList& other);
     ~DoublyList() override;
 
-    void push_front(const string& val);                                // O(1)
-    void push_back(const string& val);                                 // O(1)
-    bool insert_before(const string& target, const string& val);  // O(n)
-    bool insert_after(const string& target, const string& val);   // O(n)
-    void pop_front();                                                       // O(1)
-    void pop_back();                                                        // O(1)
-    bool remove_by_value(const string& val);                           // O(n)
-    bool remove_before(const string& target);                          // O(n)
-    bool remove_after(const string& target);                           // O(n)
-    int find(const string& val) const;                                 // O(n)
-    string get(int index) const;                                       // O(n), с ближнего конца
+    void push_front(const string& val);
+    void push_back(const string& val);
+    bool insert_before(const string& target, const string& val);
+    bool insert_after(const string& target, const string& val);
+    void pop_front();
+    void pop_back();
+    bool remove_by_value(const string& val);
+    bool remove_before(const string& target);
+    bool remove_after(const string& target);
+    int find(const string& val) const;
+    string get(int index) const;
     vector<string> getData() const;
-    string toReverseString() const;                                    // чтение назад по prev
+    string toReverseString() const;
 
     int getSize() const override;
     void clear() override;

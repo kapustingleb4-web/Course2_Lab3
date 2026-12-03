@@ -6,7 +6,6 @@
 
 using namespace std;
 
-// Динамический массив строк. При заполнении ёмкость удваивается.
 class MyArray : public Container {
 protected:
     string* data;
@@ -16,16 +15,16 @@ protected:
 
 public:
     MyArray();
-    MyArray(const MyArray& other);             // конструктор копирования (глубокая копия)
-    MyArray& operator=(const MyArray& other);  // оператор присваивания
+    MyArray(const MyArray& other);
+    MyArray& operator=(const MyArray& other);
     ~MyArray() override;
 
-    void push_back(const string& val);              // O(1) амортизированно
-    void insert_at(int index, const string& val);   // O(n)
-    void remove_at(int index);                           // O(n)
-    void update_at(int index, const string& val);   // O(1)
-    string get(int index) const;                    // O(1)
-    int find(const string& val) const;              // O(n), -1 если нет
+    void push_back(const string& val);
+    void insert_at(int index, const string& val);
+    void remove_at(int index);
+    void update_at(int index, const string& val);
+    string get(int index) const;
+    int find(const string& val) const;
     int length() const;
     vector<string> getData() const;
 

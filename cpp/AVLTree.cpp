@@ -62,12 +62,12 @@ AVLTree::Node* AVLTree::balance(Node* n) {
     updateHeight(n);
     int bf = getBalance(n);
     if (bf > 1) {
-        if (getBalance(n->left) < 0) n->left = leftRotate(n->left);     // LR
-        return rightRotate(n);                                            // LL
+        if (getBalance(n->left) < 0) n->left = leftRotate(n->left);
+        return rightRotate(n);
     }
     if (bf < -1) {
-        if (getBalance(n->right) > 0) n->right = rightRotate(n->right);  // RL
-        return leftRotate(n);                                             // RR
+        if (getBalance(n->right) > 0) n->right = rightRotate(n->right);
+        return leftRotate(n);
     }
     return n;
 }
@@ -80,8 +80,6 @@ AVLTree::Node* AVLTree::insert(Node* n, int key, bool& inserted) {
     return balance(n);
 }
 
-// Ключи из файла идут в прямом обходе исходного (уже сбалансированного) дерева,
-// поэтому обычная вставка BST без поворотов восстанавливает ту же форму.
 AVLTree::Node* AVLTree::insertPlain(Node* n, int key) {
     if (!n) return new Node(key);
     if (key < n->key) n->left = insertPlain(n->left, key);
@@ -106,7 +104,7 @@ AVLTree::Node* AVLTree::remove(Node* n, int key, bool& removed) {
         Node* r = n->right;
         delete n;
         if (!r) return l;
-        Node* m = nullptr;  // два ребёнка: ставим на место минимум правого поддерева
+        Node* m = nullptr;
         Node* rest = removeMin(r, m);
         m->right = rest;
         m->left = l;
@@ -164,7 +162,7 @@ vector<int> AVLTree::traverse(Traversal order) const {
         collect(root, order, out);
         return out;
     }
-    vector<Node*> level;  // обход в ширину по уровням
+    vector<Node*> level;
     if (root) level.push_back(root);
     while (!level.empty()) {
         vector<Node*> next;

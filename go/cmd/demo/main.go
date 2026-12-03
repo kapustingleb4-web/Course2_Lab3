@@ -1,4 +1,3 @@
-// ЛР3 (Go): демонстрация структур, полиморфизма через интерфейс и сериализации.
 package main
 
 import (
@@ -42,7 +41,6 @@ func main() {
 		tree.Insert(v)
 	}
 
-	// полиморфизм: все структуры через интерфейс Container
 	for _, c := range []structures.Container{arr, fl, dl, st, q, ht, tree} {
 		fmt.Printf("%s (size %d): %s\n", c.TypeName(), c.Size(), c.String())
 	}

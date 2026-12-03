@@ -4,12 +4,11 @@
 
 using namespace std;
 
-// Стек (LIFO) - наследник MyArray, вершина = последний элемент массива.
 class MyStack : public MyArray {
 public:
-    void push(const string& val);  // O(1) амортизированно
-    string pop();                  // O(1)
-    string peek() const;           // O(1)
+    void push(const string& val);
+    string pop();
+    string peek() const;
     string toString() const override;
     string typeName() const override;
 };

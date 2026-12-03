@@ -1,4 +1,3 @@
-// ЛР3 (C++): демонстрация классов, полиморфизма и сериализации.
 #include "AVLTree.hpp"
 #include "DoublyList.hpp"
 #include "ForwardList.hpp"
@@ -39,7 +38,6 @@ int main() {
     AVLTree tree;
     for (int v : {7, 3, 2, 1, 9, 5, 4, 6, 8}) tree.insert(v);
 
-    // Полиморфизм: работаем со всеми структурами через указатель на базовый класс
     vector<Container*> all = {&arr, &fl, &dl, &st, &q, &ht, &tree};
     for (Container* c : all)
         cout << c->typeName() << " (size " << c->getSize() << "): " << c->toString() << endl;
@@ -48,7 +46,6 @@ int main() {
     for (int v : tree.traverse(Traversal::BFS)) cout << v << " ";
     cout << "| высота " << tree.getHeight() << ", сбалансировано: " << (tree.isBalanced() ? "да" : "нет") << endl;
 
-    // Сериализация: бинарный и текстовый формат
     tree.saveBinary("tree.bin");
     ht.saveText("table.json");
     AVLTree tree2;

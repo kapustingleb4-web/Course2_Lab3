@@ -37,7 +37,6 @@ ofstream openOut(const string& filename, bool binary) {
     return f;
 }
 
-// Открывает бинарный файл и проверяет заголовок; возвращает количество элементов
 uint64_t openIn(ifstream& f, const string& filename, const string& type) {
     f.open(filename, ios::binary);
     if (!f.is_open()) throw runtime_error("cannot open file for reading: " + filename);
@@ -56,7 +55,7 @@ json readJson(const string& filename, const string& type) {
     if (!j.contains("type") || j["type"] != type) throw runtime_error("text: type mismatch, expected " + type);
     return j;
 }
-}  // namespace
+}
 
 namespace Serializer {
 
@@ -120,4 +119,4 @@ vector<int> loadIntsText(const string& filename, const string& type) {
     return readJson(filename, type)["items"].get<vector<int>>();
 }
 
-}  // namespace Serializer
+}
